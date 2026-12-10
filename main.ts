@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, chmodSync } from "node:fs";
 
 const LETTER = `Hey Sam,
 
@@ -21,9 +21,12 @@ validate(LETTER);
 if (process.argv.includes("--self-test")) {
   console.log(`self-test ok: ${LETTER.length} chars`);
 } else {
-  mkdirSync("/output", { recursive: true });
-  writeFileSync("/output/entry.txt", LETTER, "utf8");
-  const back = readFileSync("/output/entry.txt", "utf8");
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
+  mkdirSync(outDir, { recursive: true });
+  const outPath = `${outDir}/entry.txt`;
+  writeFileSync(outPath, LETTER, "utf8");
+  chmodSync(outPath, 0o644);
+  const back = readFileSync(outPath, "utf8");
   if (back !== LETTER) throw new Error("read-back mismatch");
-  console.log(`wrote /output/entry.txt (${LETTER.length} chars)`);
+  console.log(`wrote ${outPath} (${LETTER.length} chars)`);
 }
