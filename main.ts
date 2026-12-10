@@ -1,19 +1,19 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 
-const LETTER = `Dear friend,
+const LETTER = `Hey Sam,
 
-I know that sick, quiet feeling after you hit send and realize the address was wrong. I did it with money I'd saved for a car repair, and I sat on the kitchen floor refreshing a screen that was never going to change.
+I know that 3 a.m. stomach drop of staring at your screen after you connected your wallet to a fake mint, because the first time I clicked a scam link I watched my own wallet empty while my coffee went cold and I didn't sleep for two days.
 
-Here's the one thing that stayed with me: read the first and last four characters out loud before you send, every time, even when you're in a hurry. Especially then. It takes five seconds and it would have saved me.
+The only thing I learned the hard way is that excitement and urgency are almost always the same feeling wearing a disguise, so when your hands start shaking, put the phone down and count to ten before you sign anything.
 
-You don't have to fix this tonight, and you don't have to earn it back. Eat something, sleep, and let tomorrow be smaller and slower. I'm here, and this mistake gets to be a story, not a verdict.
+You're not stupid; you were hopeful, which is a better mistake to make. Tomorrow I'll come over with tea and we'll revoke every permission together, one slow hour at a time.
 
-— someone who's been there`;
+— your friend`;
 
 function validate(text: string): void {
   if (!text.trim()) throw new Error("entry must not be blank");
   if (text.length > 700) throw new Error(`entry too long: ${text.length} > 700`);
-  if (!/Dear friend|Hey/.test(text)) throw new Error("entry must read as a letter");
+  if (!/Hey|Dear friend/.test(text)) throw new Error("entry must read as a letter");
 }
 
 validate(LETTER);
