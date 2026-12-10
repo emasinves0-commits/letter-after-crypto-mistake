@@ -2,7 +2,9 @@
 
 A short letter to a friend who has just made their first crypto mistake, for the [make.fun bounty](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b).
 
-The letter names the sick, quiet feeling of sending money to a wrong address, tells the writer's own version of that mistake, and keeps exactly one lesson: read the first and last four characters of an address out loud before sending, especially in a hurry. It closes by giving the friend permission to stop for the night instead of trying to earn the loss back — the mistake becomes a story, not a verdict.
+The letter is written to a friend who connected a wallet to a fake mint. The writer tells their own version first — watching a wallet empty while coffee went cold — then keeps exactly one lesson: excitement and urgency are almost always the same feeling wearing a disguise, so when your hands start shaking, put the phone down and count to ten before you sign anything. It closes with concrete companionship instead of advice from a distance: tea tomorrow, and revoking every permission together, one slow hour at a time.
+
+Selection: the letter won its glm-5.3-flash duels 2-0 against both other finalists (a wrong-address letter built on reading address characters aloud, and a panic-sell letter built on a folded-paper ritual), with margins of 2+2 and 3+3 across the two positions.
 
 ## How to run
 
