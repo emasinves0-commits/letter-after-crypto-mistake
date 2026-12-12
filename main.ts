@@ -1,5 +1,4 @@
-import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync, chmodSync } from "node:fs";
 
 const letter = `Hey Tom,
 
@@ -9,11 +8,10 @@ The one thing I kept: I close the chat and open the app myself, typing the addre
 
 You reached for help because you were frightened, not because you are foolish. Tomorrow I am coming over. We revoke everything, slowly, and Gran is sending soup. She insists. So do I.
 
-— your friend`;
+— your friend
+`;
 
-// Entry: G6 letter to Tom (628 chars, gate 700).
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || process.cwd();
-mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, letter + "\n", "utf8");
-chmodSync(outPath, 0o644);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.cwd();
+const target = outDir.replace(/\/+$/, "") + "/entry.txt";
+writeFileSync(target, letter, "utf8");
+chmodSync(target, 0o644);
